@@ -13,7 +13,6 @@ BG_COLOR = (240, 240, 240)
 LINE_COLOR = (0, 0, 0)
 INVALID_COLOR = (200, 60, 60)
 
-# ------------ LOAD LEVEL ------------
 GRID_PATH = "levels/level1_grid.txt"
 DIR_PATH = "levels/level1_dir.txt"
 
@@ -32,9 +31,6 @@ font = pygame.font.SysFont("consolas", 28)
 moving_pieces = []   # [{id, cells, dir, ox, oy, vx, vy}]
 invalid_piece_id = None
 invalid_timer = 0
-
-
-# ------------ DRAWING HELPERS ------------
 
 def draw_piece(surface, cells, dir_symbol, color, offset_x=0, offset_y=0):
     """Draws a thin, maze-like connected shape + arrowhead (Style B)."""
@@ -128,9 +124,6 @@ def find_piece_at_pixel(x, y):
             return cell
     return None
 
-
-# ------------ ANIMATION ------------
-
 def start_move(piece_id):
     """Prepare a piece for sliding animation."""
     pdata = pieces[piece_id]
@@ -180,9 +173,6 @@ def update_animations(dt_ms):
 
     for mp in to_delete:
         moving_pieces.remove(mp)
-
-
-# ------------ MAIN LOOP ------------
 
 clock = pygame.time.Clock()
 

@@ -1,5 +1,3 @@
-# utils.py
-
 from collections import deque
 
 def load_level(grid_path, dir_path):
